@@ -35,7 +35,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 <div class="wrap">
   <div class="hd">
     <h1>豆闻播报 · 下载</h1>
-    <p>选择对应平台的最新版本。安装包链接由版本清单 version.json 维护，页面会在多个镜像通道间自动切换。</p>
+    <p>选择对应平台的最新版本。安装包链接由版本清单 version.json 维护，页面会在多个镜像通道间自动切换；清单不可达时使用页面内置版本兜底。</p>
   </div>
   <div id="err"></div>
   <div class="cards" id="cards"></div>
@@ -44,8 +44,8 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 <script>
 var REPO="saweiyishi-del/sudika-sync", REF="main";
 var MIRRORS=[
-  function(p){return "https://cdn.jsdelivr.net/gh/"+REPO+"@"+REF+"/"+p},
   function(p){return "https://gcore.jsdelivr.net/gh/"+REPO+"@"+REF+"/"+p},
+  function(p){return "https://cdn.jsdelivr.net/gh/"+REPO+"@"+REF+"/"+p},
   function(p){return "https://gh-proxy.com/https://raw.githubusercontent.com/"+REPO+"/"+REF+"/"+p},
   function(p){return "https://raw.githubusercontent.com/"+REPO+"/"+REF+"/"+p}
 ];
@@ -60,6 +60,14 @@ var PF=[
   {id:"mac",name:"macOS",icon:""},
   {id:"android",name:"Android",icon:"🤖"}
 ];
+// 内置兜底：与当前最新 version.json 保持一致，清单通道不可达或返回旧缓存时据此显示
+var FALLBACK={
+  "platforms":{
+    "windows":{"version":"1.2.0","date":"2026-12-13","url":"https://aka.doubaocdn.com/s/2XGWpdU6OS","notes":"拆分品类、新增社会/军事栏目与自定义栏目、外部引擎搜索，更新检查与下载页。"},
+    "mac":{"version":"1.0.0","date":"","url":"","notes":"macOS 版暂未提供安装包，后续版本补上。"},
+    "android":{"version":"1.2.0","date":"2026-12-13","url":"https://aka.doubaocdn.com/s/EbPOhtDisb","notes":"拆分品类、新增社会/军事栏目与自定义栏目、外部引擎搜索，更新检查与下载页。"}
+  }
+};
 async function get(p){
   var err=null;
   for(var i=0;i<MIRRORS.length;i++){
@@ -71,6 +79,19 @@ async function get(p){
   throw err||new Error("通道不可用");
 }
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function merge(remote){
+  var out={platforms:{}};
+  PF.forEach(function(p){
+    var r=(remote.platforms||{})[p.id]||{};
+    var f=FALLBACK.platforms[p.id]||{};
+    var d={};
+    ["version","date","url","notes"].forEach(function(k){
+      d[k]=(r[k]!=null&&r[k]!=="")?r[k]:f[k];
+    });
+    out.platforms[p.id]=d;
+  });
+  return out;
+}
 function render(meta){
   var box=document.getElementById("cards");
   var html="";
@@ -84,19 +105,18 @@ function render(meta){
     html+='<div class="card'+(cur?" cur":"")+'">'+
       '<div class="top"><div class="ic">'+p.icon+'</div><div class="nm">'+p.name+'</div>'+
       (cur?'<span class="tag">当前设备</span>':'')+'</div>'+
-      '<div class="meta">版本 '+esc(d.version||"—")+(d.date?" · "+esc(d.date):"")+'</div>'+
+      '<div class="meta">版本 '+esc(d.version||"—")+(d.date" · "+esc(d.date):"")+'</div>'+
       '<div class="notes">'+esc(d.notes||"")+"</div>"+btn+"</div>";
   });
   box.innerHTML=html;
 }
 get("version.json?t="+Date.now().toString(36)).then(function(t){
-  render(JSON.parse(t));
+  var remote;
+  try{remote=JSON.parse(t)}catch(e){remote={}}
+  render(merge(remote));
 }).catch(function(e){
-  document.getElementById("err").innerHTML="版本清单暂时加载失败："+esc(e&&e.message?e.message:e)+"。请稍后刷新重试。";
-  document.getElementById("cards").innerHTML=PF.map(function(p){
-    return '<div class="card"><div class="top"><div class="ic">'+p.icon+'</div><div class="nm">'+p.name+'</div></div>'+
-    '<div class="notes">安装包信息待清单加载后显示。</div><span class="btn ghost">暂未提供安装包</span></div>';
-  }).join("");
+  document.getElementById("err").innerHTML="版本清单暂时加载失败，已使用内置版本显示："+esc(e&&e.message?e.message:e)+"。";
+  render(merge(FALLBACK));
 });
 </script>
 </body>
