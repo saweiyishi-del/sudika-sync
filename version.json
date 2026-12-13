@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-13T11:10:00+08:00",
+  "generatedAt": "2026-12-13T11:40:00+08:00",
   "releasePage": "https://cdn.jsdelivr.net/gh/saweiyishi-del/sudika-sync@main/release.html",
   "platforms": {
     "windows": {
       "version": "1.2.0",
       "date": "2026-12-13",
-      "url": "",
-      "notes": "Windows 安装包待生成，稍后回填直链。"
+      "url": "https://aka.doubaocdn.com/s/2XGWpdU6OS",
+      "notes": "拆分品类、新增社会/军事栏目与自定义栏目、外部引擎搜索，更新检查与下载页。"
     },
     "mac": {
       "version": "1.0.0",
