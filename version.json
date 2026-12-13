@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-13T12:45:00+08:00",
-  "releasePage": "https://cdn.jsdelivr.net/gh/saweiyishi-del/sudika-sync@main/release.html",
+  "generatedAt": "2026-12-13T12:57:00+08:00",
+  "releasePage": "https://aka.doubaocdn.com/s/vY3gzssoMH",
   "platforms": {
     "windows": {
       "version": "1.2.1",
       "date": "2026-12-13",
-      "url": "https://aka.doubaocdn.com/s/inWKmYDWjy",
-      "notes": "修复双击后进入 Node 命令行窗口（REPL）不启动服务的问题；沿用拆分品类、社会/军事栏目、自定义栏目、外部引擎搜索与更新检查。"
+      "url": "https://aka.doubaocdn.com/s/9CDIO39c5p",
+      "notes": "修复双击进入命令行窗口、下载页无法渲染的问题；沿用拆分品类、社会/军事栏目、自定义栏目、外部引擎搜索与更新检查。"
     },
     "mac": {
       "version": "1.0.0",
