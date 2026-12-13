@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:11:00+08:00",
+  "generatedAt": "2026-12-13T22:12:00+08:00",
   "releasePage": "https://aka.doubaocdn.com/s/CIIJsovNYP",
   "platforms": {
     "windows": {
@@ -17,7 +17,7 @@
     "android": {
       "version": "1.2.4",
       "date": "2026-12-13",
-      "url": "https://aka.doubaocdn.com/s/wvZB3bHVgM",
+      "url": "https://aka.doubaocdn.com/s/AydOpxRXlP",
       "notes": "修复平台变量名不一致导致脚本中断、栏目与内容区空白的问题；版本号递增至 1.2.4。"
     }
   }
