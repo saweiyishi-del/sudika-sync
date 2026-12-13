@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T21:10:06+08:00",
+  "generatedAt": "2026-12-13T21:48:29+08:00",
   "releasePage": "https://aka.doubaocdn.com/s/W5Q4hUmHgq",
   "platforms": {
     "windows": {
@@ -15,10 +15,10 @@
       "notes": "macOS 版暂未提供安装包，后续版本补上。"
     },
     "android": {
-      "version": "1.2.2",
+      "version": "1.2.3",
       "date": "2026-12-13",
-      "url": "https://aka.doubaocdn.com/s/y0ld4B91mQ",
-      "notes": "版本号递增修复同版本覆盖安装不替换；内置最近一日内容兜底，同步通道优先静态映射，下载页走静态可渲染域。"
+      "url": "https://aka.doubaocdn.com/s/m9CH35Q3Os",
+      "notes": "禁用 WebView 缓存并在启动时清缓存，排除覆盖安装后旧页面残留；版本号递增至 1.2.3。"
     }
   }
 }
