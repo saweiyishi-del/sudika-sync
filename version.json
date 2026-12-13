@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T21:48:29+08:00",
+  "generatedAt": "2026-12-13T22:10:00+08:00",
   "releasePage": "https://aka.doubaocdn.com/s/W5Q4hUmHgq",
   "platforms": {
     "windows": {
@@ -15,10 +15,10 @@
       "notes": "macOS 版暂未提供安装包，后续版本补上。"
     },
     "android": {
-      "version": "1.2.3",
+      "version": "1.2.4",
       "date": "2026-12-13",
-      "url": "https://aka.doubaocdn.com/s/m9CH35Q3Os",
-      "notes": "禁用 WebView 缓存并在启动时清缓存，排除覆盖安装后旧页面残留；版本号递增至 1.2.3。"
+      "url": "https://aka.doubaocdn.com/s/wvZB3bHVgM",
+      "notes": "修复平台变量名不一致导致脚本中断、栏目与内容区空白的问题；版本号递增至 1.2.4。"
     }
   }
 }
