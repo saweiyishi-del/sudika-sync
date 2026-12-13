@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-13T11:10:00+08:00",
+  "releasePage": "https://cdn.jsdelivr.net/gh/shaweiyishi-del/sudika-sync@main/release.html",
+  "platforms": {
+    "windows": {
+      "version": "1.2.0",
+      "date": "2026-12-13",
+      "url": "",
+      "notes": "Windows 安装包待生成，稍后回填直链。"
+    },
+    "mac": {
+      "version": "1.0.0",
+      "date": "",
+      "url": "",
+      "notes": "macOS 版暂未提供安装包，后续版本补上。"
+    },
+    "android": {
+      "version": "1.2.0",
+      "date": "2026-12-13",
+      "url": "https://aka.doubaocdn.com/s/1JM2682c8G",
+      "notes": "拆分品类、新增社会/军事栏目与自定义栏目、外部引擎搜索，更新检查与下载页。"
+    }
+  }
+}
