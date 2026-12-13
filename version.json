@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T13:22:00+08:00",
-  "releasePage": "https://aka.doubaocdn.com/s/vY3gzssoMH",
+  "generatedAt": "2026-12-13T13:33:40+08:00",
+  "releasePage": "https://aka.doubaocdn.com/s/W5Q4hUmHgq",
   "platforms": {
     "windows": {
       "version": "1.2.1",
@@ -17,7 +17,7 @@
     "android": {
       "version": "1.2.1",
       "date": "2026-12-13",
-      "url": "https://aka.doubaocdn.com/s/SMpeKITEjd",
+      "url": "https://aka.doubaocdn.com/s/hqriYSXQTl",
       "notes": "修复首次启动内容空白、同步通道不可达问题；内置最近一日内容兜底，下载页改走静态可渲染域。"
     }
   }
