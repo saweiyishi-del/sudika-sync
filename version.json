@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:02:00+08:00",
+  "generatedAt": "2026-12-15T09:07:00+08:00",
   "releasePage": "https://aka.doubaocdn.com/s/RGasT8q1Ku",
   "platforms": {
     "windows": {
@@ -15,10 +15,10 @@
       "notes": "macOS 版暂未提供安装包，后续版本补上。"
     },
     "android": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "date": "2026-12-15",
-      "url": "https://aka.doubaocdn.com/s/Brq5Y6eD9m",
-      "notes": "同步改为并发拉取并加入超时与增量缓存，减少启动时全量重拉与长时间等待；版本号递增至 1.2.5。"
+      "url": "https://aka.doubaocdn.com/s/2fZwtte573",
+      "notes": "同步改为并发拉取并加入超时与增量缓存；为 12-15 的 feed、games 补充国内 CDN 兜底包，修复对应栏目空白；版本号递增至 1.2.6。"
     }
   }
 }
