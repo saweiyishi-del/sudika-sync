@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:18:00+08:00",
+  "generatedAt": "2026-12-15T09:38:00+08:00",
   "releasePage": "https://aka.doubaocdn.com/s/9ea8pUkSXI",
   "platforms": {
     "windows": {
@@ -15,10 +15,10 @@
       "notes": "macOS 版暂未提供安装包，后续版本补上。"
     },
     "android": {
-      "version": "1.2.7",
+      "version": "1.2.8",
       "date": "2026-12-15",
-      "url": "https://aka.doubaocdn.com/s/30GmgkBH0F",
-      "notes": "同步包改为国内 CDN 分发，应用优先读取 index.json 中的 CDN 兜底地址，绕开长文本传输丢字符；版本号递增至 1.2.7。"
+      "url": "https://aka.doubaocdn.com/s/yUcTjUHjy8",
+      "notes": "修正同步清单读取顺序：优先读取 index.json 中的 CDN 直链，再走 GitHub 镜像，最后才用内置静态兜底，避免旧内置清单钉住最新三天内容；同步包超时、并行与增量缓存逻辑沿用。"
     }
   }
 }
