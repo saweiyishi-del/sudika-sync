@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-16T09:33:22+08:00",
+  "generatedAt": "2026-12-16T09:51:10+08:00",
   "releasePage": "https://aka.doubaocdn.com/s/CSiwY80rRL",
   "platforms": {
     "windows": {
-      "version": "1.2.2",
+      "version": "1.2.3",
       "date": "2026-12-16",
-      "url": "https://aka.doubaocdn.com/s/cqy1Znxt3j",
-      "notes": "接入 index.json 中的 CDN 直链兜底，修复 AI·金融·抖音、社会、军事等频道同步后空白；沿用拆分品类、自定义栏目、外部引擎搜索与更新检查。"
+      "url": "https://aka.doubaocdn.com/s/clCrfvF4kW",
+      "notes": "取消自定义栏目（＋栏目）入口及相关逻辑；修复左上角品牌图标不显示；频道同步的 CDN 直链兜底、拆分品类与外部引擎搜索沿用。"
     },
     "mac": {
       "version": "1.0.0",
