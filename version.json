@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-15T09:39:00+08:00",
+  "generatedAt": "2026-12-16T09:33:22+08:00",
   "releasePage": "https://aka.doubaocdn.com/s/CSiwY80rRL",
   "platforms": {
     "windows": {
-      "version": "1.2.1",
-      "date": "2026-12-13",
-      "url": "https://aka.doubaocdn.com/s/9CDIO39c5p",
-      "notes": "修复双击进入命令行窗口、下载页无法渲染的问题；沿用拆分品类、社会/军事栏目、自定义栏目、外部引擎搜索与更新检查。"
+      "version": "1.2.2",
+      "date": "2026-12-16",
+      "url": "https://aka.doubaocdn.com/s/cqy1Znxt3j",
+      "notes": "接入 index.json 中的 CDN 直链兜底，修复 AI·金融·抖音、社会、军事等频道同步后空白；沿用拆分品类、自定义栏目、外部引擎搜索与更新检查。"
     },
     "mac": {
       "version": "1.0.0",
