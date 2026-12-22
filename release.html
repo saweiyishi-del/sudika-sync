@@ -63,9 +63,9 @@ var PF=[
 // 内置兜底：与当前最新 version.json 保持一致，清单通道不可达或返回旧缓存时据此显示
 var FALLBACK={
   "platforms":{
-    "windows":{"version":"1.2.1","date":"2026-12-13","url":"https://aka.doubaocdn.com/s/9CDIO39c5p","notes":"修复双击进入命令行窗口、下载页无法渲染的问题；沿用拆分品类、社会/军事栏目、自定义栏目、外部引擎搜索与更新检查。"},
+    "windows":{"version":"1.2.3","date":"2026-12-16","url":"https://aka.doubaocdn.com/s/clCrfvF4kW","notes":"取消自定义栏目（＋栏目）入口及相关逻辑；修复左上角品牌图标不显示；频道同步的 CDN 直链兜底、拆分品类与外部引擎搜索沿用。"},
     "mac":{"version":"1.0.0","date":"","url":"","notes":"macOS 版暂未提供安装包，后续版本补上。"},
-    "android":{"version":"1.2.4","date":"2026-12-13","url":"https://aka.doubaocdn.com/s/E1PxErwbOT","notes":"修复平台变量名不一致导致脚本中断、栏目与内容区空白的问题；版本号递增至 1.2.4。"}
+    "android":{"version":"1.2.8","date":"2026-12-15","url":"https://aka.doubaocdn.com/s/iYvwUws7em","notes":"修正同步清单读取顺序：优先读取 index.json 中的 CDN 直链，再走 GitHub 镜像，最后才用内置静态兜底，避免旧内置清单钉住最新三天内容；同步包超时、并行与增量缓存逻辑沿用。"}
   }
 };
 async function get(p){
@@ -78,7 +78,7 @@ async function get(p){
   }
   throw err||new Error("通道不可用");
 }
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function esc(s){return String(s==null?"":"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function merge(remote){
   var out={platforms:{}};
   PF.forEach(function(p){
