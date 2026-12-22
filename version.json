@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T09:51:10+08:00",
-  "releasePage": "https://aka.doubaocdn.com/s/CSiwY80rRL",
+  "generatedAt": "2026-12-22T09:56:49+08:00",
+  "releasePage": "https://raw.githubusercontent.com/saweiyishi-del/sudika-sync/main/release.html",
   "platforms": {
     "windows": {
       "version": "1.2.3",
@@ -17,7 +17,7 @@
     "android": {
       "version": "1.2.8",
       "date": "2026-12-15",
-      "url": "https://aka.doubaocdn.com/s/yUcTjUHjy8",
+      "url": "https://aka.doubaocdn.com/s/iYvwUws7em",
       "notes": "修正同步清单读取顺序：优先读取 index.json 中的 CDN 直链，再走 GitHub 镜像，最后才用内置静态兜底，避免旧内置清单钉住最新三天内容；同步包超时、并行与增量缓存逻辑沿用。"
     }
   }
