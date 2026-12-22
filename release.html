@@ -35,13 +35,15 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 <div class="wrap">
   <div class="hd">
     <h1>豆闻播报 · 下载</h1>
-    <p>选择对应平台的最新版本。安装包链接由版本清单 version.json 维护，页面会在多个镜像通道间自动切换；清单不可达时使用页面内置版本兜底。</p>
+    <p>选择对应平台的最新版本。安装包链接由版本清单 version.json 维护，优先读取国内站点清单，不可达时再切换镜像通道；清单不可达时使用页面内置版本兜底。</p>
   </div>
   <div id="err"></div>
   <div class="cards" id="cards"></div>
   <div class="foot">说明：日程与栏目配置只保存在本机；跨设备不同步。若安装后仍提示旧版本，关闭程序后重新打开即可。</div>
 </div>
 <script>
+var RELEASE_BASE="https://kcnmgs4p3vms.doubao.link/app/app_17mf9q1du16";
+var RELEASE_MANIFEST=RELEASE_BASE+"/version.json";
 var REPO="saweiyishi-del/sudika-sync", REF="main";
 var MIRRORS=[
   function(p){return "https://gcore.jsdelivr.net/gh/"+REPO+"@"+REF+"/"+p},
@@ -63,18 +65,24 @@ var PF=[
 // 内置兜底：与当前最新 version.json 保持一致，清单通道不可达或返回旧缓存时据此显示
 var FALLBACK={
   "platforms":{
-    "windows":{"version":"1.2.3","date":"2026-12-16","url":"https://aka.doubaocdn.com/s/clCrfvF4kW","notes":"取消自定义栏目（＋栏目）入口及相关逻辑；修复左上角品牌图标不显示；频道同步的 CDN 直链兜底、拆分品类与外部引擎搜索沿用。"},
-    "mac":{"version":"1.0.0","date":"","url":"","notes":"macOS 版暂未提供安装包，后续版本补上。"},
-    "android":{"version":"1.2.8","date":"2026-12-15","url":"https://aka.doubaocdn.com/s/iYvwUws7em","notes":"修正同步清单读取顺序：优先读取 index.json 中的 CDN 直链，再走 GitHub 镜像，最后才用内置静态兜底，避免旧内置清单钉住最新三天内容；同步包超时、并行与增量缓存逻辑沿用。"}
+    "windows":{"version":"1.2.3","date":"2026-12-16","url":"https://kcnmgs4p3vms.doubao.link/spark/app/app_17mf9q1du16/runtime/api/v1/storage/object/bucket_aadlfhpl7mmdw/1885241237649459.exe","notes":"取消自定义栏目入口及相关逻辑；修复左上角品牌图标不显示。"},
+    "mac":{"version":"","date":"","url":"","notes":"macOS 版暂未提供安装包，后续版本补上。"},
+    "android":{"version":"1.2.9","date":"2026-12-22","url":"https://kcnmgs4p3vms.doubao.link/spark/app/app_17mf9q1du16/runtime/api/v1/storage/object/bucket_aadlfhpl7mmdw/1885241995242600.apk","notes":"版本检查与下载页切换到国内站点清单；修正同步清单读取顺序。"}
   }
 };
 async function get(p){
   var err=null;
-  for(var i=0;i<MIRRORS.length;i++){
-    try{var r=await fetch(MIRRORS[i](p),{cache:"no-store"});
+  if(p.indexOf("version.json")===0){
+    try{var r=await fetch(RELEASE_MANIFEST+"?t="+Date.now().toString(36),{cache:"no-store"});
       if(!r.ok)throw new Error("HTTP "+r.status);
       return await r.text();
     }catch(e){err=e}
+  }
+  for(var i=0;i<MIRRORS.length;i++){
+    try{var r2=await fetch(MIRRORS[i](p),{cache:"no-store"});
+      if(!r2.ok)throw new Error("HTTP "+r2.status);
+      return await r2.text();
+    }catch(e2){err=e2}
   }
   throw err||new Error("通道不可用");
 }
